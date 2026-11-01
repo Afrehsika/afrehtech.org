@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <title>Verify Official Receipt | Afreh Technologies — Payment Authenticity Portal</title>
+  <meta name="description" content="Instantly verify the authenticity of any official payment receipt issued by Afreh Technologies. Enter your receipt number (AFR-YYYY-XXXXXX) or scan the QR verification code.">
+  <link rel="canonical" href="https://afrehtech.org/verify.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afrehtech.org/verify.html">
+  <meta property="og:title" content="Official Receipt Verification Portal | Afreh Technologies">
+  <meta property="og:description" content="Real-time cryptographic and ledger verification for official receipts issued by Afreh Technologies.">
+  <meta property="og:image" content="assets/images/logo.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preconnect to Verification API Engine -->
+  <link rel="preconnect" href="https://reciept-1c49.onrender.com" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-alt">
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Afreh Technologies Home">
+        <img src="assets/images/logo.jpg" alt="Afreh Technologies Logo" width="48" height="48">
+        <div class="brand-name-wrap">
+          <span class="brand-title">AFREH</span>
+          <span class="brand-tagline">Technologies</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="verify.html" class="nav-link active">Verify Receipt</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Verification Portal Hero -->
+    <section class="verify-hero">
+      <div class="container">
+        <div class="page-breadcrumbs">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Receipt Verification Portal</span>
+        </div>
+
+        <div class="verify-engine-pill" id="engine-status-pill" title="Real-time connection to Afreh Technologies Financial Ledger">
+          <span class="status-dot" id="engine-status-dot"></span>
+          <span id="engine-status-text">Connecting to Verification Ledger...</span>
+        </div>
+
+        <h1 class="page-hero-title">Verify Official <span class="gradient-text">Payment Receipt.</span></h1>
+        <p class="page-hero-desc">
+          Confirm the authenticity and real-time financial standing of any official receipt issued by Afreh Technologies using the receipt number or QR security token.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Verification Card Section -->
+    <section class="verify-portal-section">
+      <div class="container">
+        <div class="verify-main-card">
+
+          <div class="verify-search-form-wrap">
+            <div class="verify-card-header">
+              <div class="verify-shield-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="section-tag" style="margin-bottom: 0.5rem;">Authoritative Financial Registry</span>
+              <h2 style="font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem;">
+                Instant Authenticity Lookup
+              </h2>
+              <p style="font-size: 0.95rem; color: var(--text-muted); max-width: 560px; margin: 0 auto;">
+                Enter the <strong>Official Receipt Number</strong> printed on your document or the <strong>Security Verification Token</strong> from your QR code.
+              </p>
+            </div>
+
+            <!-- Search Form -->
+            <form id="verify-receipt-form" novalidate>
+              <div class="verify-search-box">
+                <div class="verify-input-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input
+                    type="text"
+                    id="verify-code-input"
+                    class="verify-input"
+                    placeholder="Enter Receipt Number (e.g. AFR-2026-000001) or Token..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Receipt Number or Verification Token"
+                    required
+                  >
+                  <button type="button" id="verify-clear-btn" class="verify-clear-btn" title="Clear input" aria-label="Clear input">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+
+                <button type="submit" id="verify-submit-btn" class="btn btn-primary verify-submit-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                  <span id="verify-btn-label">Verify Receipt</span>
+                </button>
+              </div>
+
+              <div class="verify-hints-row">
+                <div class="verify-format-chips">
+                  <span>Accepted formats:</span>
+                  <button type="button" class="verify-sample-chip" data-sample="AFR-2026-000001" title="Click to populate format">AFR-2026-000001</button>
+                  <span style="color: var(--text-light);">or QR Security Token</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>256-Bit Encrypted &amp; Privacy-Masked</span>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Dynamic Verification Output Container -->
+          <div id="verify-result-area" aria-live="polite"></div>
+
+          <!-- Fallback Widget Compatibility Hook -->
+          <div id="afreh-receipt-verifier" style="display: none;"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How Verification Works & Status Guide -->
+    <div class="verify-info-sections">
+      <section class="section section-light" style="padding-top: 4rem;">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Tamper-Evident Security</span>
+            <h2 class="section-title">How Our Receipt Verification Works</h2>
+            <p class="section-subtitle centered">
+              Every payment receipt issued by Afreh Technologies is backed by an immutable database snapshot and cryptographic verification token.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="service-card">
+              <div class="card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 1.2rem;">1. Scan QR Code or Enter ID</h3>
+              <p class="card-text" style="margin-bottom: 0;">
+                Scan the QR code on any printed or PDF Afreh Technologies receipt with your smartphone camera, or type the receipt number (<code>AFR-YYYY-XXXXXX</code>) above.
+              </p>
+            </div>
+
+            <div class="service-card">
+              <div class="card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 1.2rem;">2. Live Ledger Cross-Check</h3>
+              <p class="card-text" style="margin-bottom: 0;">
+                Our portal queries the authoritative Afreh Technologies financial ledger in real time to verify the issue date, payment amount, currency, and active status.
+              </p>
+            </div>
+
+            <div class="service-card">
+              <div class="card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 1.2rem;">3. Privacy-Protected Proof</h3>
+              <p class="card-text" style="margin-bottom: 0;">
+                Client names are automatically masked (e.g. <code>K***e M****h</code>) and contact details are hidden on public lookups to protect client confidentiality while proving authenticity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Status Badges Legend -->
+          <div style="margin-top: 3.5rem; background: var(--bg-alt); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 2rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.25rem; text-align: center;">
+              Understanding Verification Status Indicators
+            </h3>
+            <div class="grid-4" style="gap: 1.25rem;">
+              <div style="background: #FFFFFF; border: 1px solid #A7F3D0; border-radius: var(--radius-md); padding: 1.15rem;">
+                <span style="display: inline-block; background: #DCFCE7; color: #166534; font-size: 0.725rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem;">VALID RECEIPT</span>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                  The receipt is 100% authentic, active, and backed by confirmed funds received by Afreh Technologies.
+                </p>
+              </div>
+
+              <div style="background: #FFFFFF; border: 1px solid #FECACA; border-radius: var(--radius-md); padding: 1.15rem;">
+                <span style="display: inline-block; background: #FEE2E2; color: #991B1B; font-size: 0.725rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem;">VOIDED RECEIPT</span>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                  The receipt was officially cancelled by an administrator. The cancellation reason is displayed and it is no longer valid.
+                </p>
+              </div>
+
+              <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: var(--radius-md); padding: 1.15rem;">
+                <span style="display: inline-block; background: #FEF3C7; color: #92400E; font-size: 0.725rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem;">REFUNDED</span>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                  The payment associated with this receipt was returned to the client and is no longer active proof of retained payment.
+                </p>
+              </div>
+
+              <div style="background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.15rem;">
+                <span style="display: inline-block; background: #F1F5F9; color: #475569; font-size: 0.725rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem;">NOT FOUND</span>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                  No receipt matches the entered code. Check for typos or contact our finance team immediately to report suspected forgery.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section section-alt" id="verify-faq">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Verification Support</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle centered">Answers to common questions about verifying payments and receipts issued by Afreh Technologies.</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item active">
+              <button class="faq-trigger" aria-expanded="true">
+                <span>Where do I find my Receipt Number or Verification Code?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-content">
+                Your official Receipt Number is located in the top-right header of your PDF or printed receipt in the format <strong>AFR-YYYY-XXXXXX</strong> (for example, <code>AFR-2026-000001</code>). You can also scan the QR code at the bottom of the receipt using any smartphone camera to verify automatically.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Why is the client name partially masked with asterisks?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-content">
+                To protect customer privacy under data protection standards, our public verification portal masks personal names (e.g., <code>K***e M****h</code>) and omits phone numbers and email addresses, while displaying the unique Customer ID, exact amount paid, service description, and issue timestamp.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>What should I do if a receipt shows "Record Not Found" or "Voided"?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-content">
+                First, verify that you entered the receipt number accurately (including hyphens, such as <code>AFR-2026-000001</code>). If the receipt still does not appear or is marked as Voided without your knowledge, please contact our Finance &amp; Support team immediately at <strong>info@afrehtech.org</strong> or call <strong>0550545381</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <span class="section-tag cyan-tag">Finance &amp; Billing Support</span>
+          <h2 class="cta-title">Need Assistance With a Payment or Invoice?</h2>
+          <p class="cta-desc">Our administrative and finance team is available to help with billing inquiries, institutional receipts, or custom software quotations.</p>
+          <div class="cta-buttons">
+            <a href="contact.html" class="btn btn-primary btn-lg">Contact Finance Team</a>
+            <a href="tel:0550545381" class="btn btn-outline-white btn-lg">Call 0550545381</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <a href="index.html" class="brand-logo" aria-label="Afreh Technologies Home">
+            <img src="assets/images/logo.jpg" alt="Afreh Technologies Logo" width="44" height="44">
+            <div class="brand-name-wrap">
+              <span class="brand-title">AFREH</span>
+              <span class="brand-tagline">Technologies</span>
+            </div>
+          </a>
+          <p>Ghanaian technology company dedicated to developing accessible, practical, and scalable digital solutions for schools, businesses, and institutions.</p>
+          <div style="font-size: 0.8125rem; color: #64748B;">Registered in Ghana | Serving Global Clients</div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="verify.html">Verify Receipt</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Solutions</h4>
+          <ul class="footer-links">
+            <li><a href="products.html#assessvault">AssessVault EdTech</a></li>
+            <li><a href="projects.html#evoting">E-Voting System</a></li>
+            <li><a href="services.html#custom-software">Custom Software</a></li>
+            <li><a href="services.html#web-development">Web Design &amp; Portals</a></li>
+            <li><a href="services.html#automation">Workflow Automation</a></li>
+            <li><a href="services.html#consulting">Technical Consulting</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Contact &amp; Support</h4>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <div>
+              <span style="display:block; font-size: 0.75rem; text-transform:uppercase; color: #64748B;">Official Email</span>
+              <a href="mailto:info@afrehtech.org">info@afrehtech.org</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <div>
+              <span style="display:block; font-size: 0.75rem; text-transform:uppercase; color: #64748B;">Primary Phone</span>
+              <a href="tel:0550545381">0550545381 (+233 55 054 5381)</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <div>
+              <span style="display:block; font-size: 0.75rem; text-transform:uppercase; color: #64748B;">Alternative Phone</span>
+              <a href="tel:0241157835">0241157835 (+233 24 115 7835)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Afreh Technologies. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="verify.html">Verify Receipt</a>
+          <a href="contact.html">Support</a>
+          <a href="https://assessvault.com/" target="_blank" rel="noopener noreferrer">AssessVault.com</a>
+          <a href="contact.html">Privacy &amp; Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    /**
+     * Afreh Technologies — Official Receipt Verification Engine Client
+     * Integrates with https://reciept-1c49.onrender.com/api/v1/verify/
+     */
+    (function () {
+      const RENDER_API_BASE = "https://reciept-1c49.onrender.com";
+      const VERIFY_API_URL = RENDER_API_BASE + "/api/v1/verify/";
+      const HEALTH_API_URL = RENDER_API_BASE + "/api/v1/health/";
+
+      const form = document.getElementById("verify-receipt-form");
+      const input = document.getElementById("verify-code-input");
+      const clearBtn = document.getElementById("verify-clear-btn");
+      const submitBtn = document.getElementById("verify-submit-btn");
+      const btnLabel = document.getElementById("verify-btn-label");
+      const resultArea = document.getElementById("verify-result-area");
+      const statusDot = document.getElementById("engine-status-dot");
+      const statusText = document.getElementById("engine-status-text");
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatMoney(amountStr, symbol) {
+        const num = parseFloat(amountStr);
+        if (isNaN(num)) return escapeHtml(amountStr);
+        return escapeHtml((symbol ? symbol + " " : "") + num.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }));
+      }
+
+      async function checkEngineHealth() {
+        try {
+          const res = await fetch(HEALTH_API_URL, {
+            method: "GET",
+            mode: "cors",
+            cache: "no-store",
+            headers: { "Accept": "application/json" }
+          });
+          if (res.ok) {
+            statusDot.classList.add("online");
+            statusText.textContent = "Verification Ledger Online & Active";
+          }
+        } catch (err) {
+          statusText.textContent = "Verification Engine Ready";
+        }
+      }
+
+      checkEngineHealth();
+      setInterval(checkEngineHealth, 300000);
+
+      function updateClearBtnVisibility() {
+        if (clearBtn) {
+          clearBtn.style.display = input.value.trim().length > 0 ? "inline-flex" : "none";
+        }
+      }
+
+      input.addEventListener("input", updateClearBtnVisibility);
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          input.value = "";
+          updateClearBtnVisibility();
+          input.focus();
+        });
+      }
+
+      document.querySelectorAll(".verify-sample-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const sample = chip.getAttribute("data-sample") || "";
+          input.value = sample;
+          updateClearBtnVisibility();
+          input.focus();
+        });
+      });
+
+      function renderReceiptCertificate(data) {
+        const r = data.receipt;
+        const statusUpper = (r.status || data.status || "VALID").toUpperCase();
+
+        let statusClass = "status-valid";
+        let statusIconSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+
+        if (statusUpper === "VOIDED" || r.is_voided) {
+          statusClass = "status-voided";
+          statusIconSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+        } else if (statusUpper === "REFUNDED" || r.is_refunded) {
+          statusClass = "status-refunded";
+          statusIconSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>';
+        }
+
+        const verifiedTimeStr = data.verified_at
+          ? new Date(data.verified_at).toUTCString()
+          : new Date().toUTCString();
+
+        let alertReasonHtml = "";
+        if (r.is_voided && r.void_reason) {
+          alertReasonHtml = `
+            <div class="verify-alert-reason">
+              <strong>Official Void / Cancellation Reason:</strong> ${escapeHtml(r.void_reason)}
+            </div>
+          `;
+        } else if (r.is_refunded && parseFloat(r.refunded_amount || "0") > 0) {
+          alertReasonHtml = `
+            <div class="verify-alert-reason" style="background:#FFFBEB;border-left-color:#D97706;color:#92400E;">
+              <strong>Refund Notice:</strong> A total of <strong>${formatMoney(r.refunded_amount, r.currency_symbol)} ${escapeHtml(r.currency)}</strong> was refunded on this payment.
+            </div>
+          `;
+        }
+
+        const items = Array.isArray(r.items) && r.items.length > 0
+          ? r.items
+          : [{
+              description: r.service_rendered || "Technology Services",
+              service_name: null,
+              quantity: "1.00",
+              unit_price: r.amount_paid,
+              total_price: r.amount_paid
+            }];
+
+        const itemsRowsHtml = items.map(function (item) {
+          const serviceTag = item.service_name
+            ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">Category: ${escapeHtml(item.service_name)}</div>`
+            : "";
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--text-main);">${escapeHtml(item.description)}</div>
+                ${serviceTag}
+              </td>
+              <td class="num-col">${escapeHtml(item.quantity)}</td>
+              <td class="num-col">${formatMoney(item.unit_price, r.currency_symbol)}</td>
+              <td class="num-col">${formatMoney(item.total_price, r.currency_symbol)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const fxNoteHtml = r.is_foreign_currency && r.base_amount_paid_formatted
+          ? `<div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Base Equivalent: <strong>${escapeHtml(r.base_amount_paid_formatted)}</strong> (Rate: ${escapeHtml(r.exchange_rate)})</div>`
+          : "";
+
+        const balanceDueNum = parseFloat(r.balance_due || "0");
+        const balanceBadgeHtml = balanceDueNum > 0
+          ? `<span style="display:inline-block;background:#FEF3C7;color:#92400E;font-size:0.75rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:999px;">Balance Due: ${formatMoney(r.balance_due, r.currency_symbol)} ${escapeHtml(r.currency)}</span>`
+          : `<span style="display:inline-block;background:#DCFCE7;color:#166534;font-size:0.75rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:999px;">Paid in Full (Balance: ${ escapeHtml(r.currency_symbol || "GH₵") } 0.00)</span>`;
+
+        const company = r.company || {};
+        const companyName = company.company_name || "Afreh Technologies";
+        const companyTax = company.tax_id ? `TIN: ${escapeHtml(company.tax_id)}` : "";
+        const companyReg = company.registration_number ? `Reg No: ${escapeHtml(company.registration_number)}` : "";
+        const companyMeta = [companyTax, companyReg].filter(Boolean).join(" • ");
+
+        const qrHtml = r.qr_code_data_uri
+          ? `<img src="${escapeHtml(r.qr_code_data_uri)}" alt="Verification QR Code" class="verify-qr-img">`
+          : "";
+
+        const shareUrl = window.location.origin + "/verify.html?code=" + encodeURIComponent(r.verification_code || r.receipt_number);
+
+        resultArea.innerHTML = `
+          <div class="verify-certificate ${statusClass}">
+            <div class="verify-cert-banner">
+              <div class="verify-banner-left">
+                <div class="verify-status-icon">
+                  ${statusIconSvg}
+                </div>
+                <div>
+                  <span class="verify-status-badge">
+                    ${escapeHtml(statusUpper)} — ${escapeHtml(r.status_display || statusUpper)}
+                  </span>
+                  <div class="verify-banner-msg">${escapeHtml(data.message)}</div>
+                  <div style="font-size: 0.775rem; opacity: 0.85; margin-top: 0.3rem;">
+                    Verified against Afreh Technologies Ledger on ${escapeHtml(verifiedTimeStr)}
+                  </div>
+                </div>
+              </div>
+              <div class="verify-banner-right">
+                <span class="verify-receipt-num-label">Official Receipt No.</span>
+                <span class="verify-receipt-num-val">${escapeHtml(r.receipt_number)}</span>
+              </div>
+            </div>
+
+            <div class="verify-cert-body">
+              ${alertReasonHtml}
+
+              <div class="verify-amount-highlight">
+                <div>
+                  <span class="verify-meta-label">Total Verified Amount Paid</span>
+                  <div class="verify-amount-main">${escapeHtml(r.amount_paid_formatted || formatMoney(r.amount_paid, r.currency_symbol))}</div>
+                  ${fxNoteHtml}
+                </div>
+                <div style="text-align: right;">
+                  ${balanceBadgeHtml}
+                  <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">
+                    Subtotal: ${formatMoney(r.subtotal, r.currency_symbol)}
+                    ${parseFloat(r.discount_amount || "0") > 0 ? ` | Discount: -${formatMoney(r.discount_amount, r.currency_symbol)}` : ""}
+                    ${parseFloat(r.tax_amount || "0") > 0 ? ` | Tax: +${formatMoney(r.tax_amount, r.currency_symbol)}` : ""}
+                  </div>
+                </div>
+              </div>
+
+              <div class="verify-meta-grid">
+                <div class="verify-meta-item">
+                  <span class="verify-meta-label">Client (Privacy Masked)</span>
+                  <div class="verify-meta-value">${escapeHtml(r.customer_name_masked || "Confidential Client")}</div>
+                  <div class="verify-meta-sub">Client ID: ${escapeHtml(r.customer_id || "N/A")}</div>
+                </div>
+
+                <div class="verify-meta-item">
+                  <span class="verify-meta-label">Date &amp; Time Issued</span>
+                  <div class="verify-meta-value">${escapeHtml(r.issued_at_formatted || r.issued_at)}</div>
+                  <div class="verify-meta-sub">Payment Date: ${escapeHtml(r.payment_date_formatted || r.payment_date)}</div>
+                </div>
+
+                <div class="verify-meta-item">
+                  <span class="verify-meta-label">Payment Channel &amp; Ref</span>
+                  <div class="verify-meta-value">${escapeHtml(r.payment_method || "Official Payment")}</div>
+                  <div class="verify-meta-sub">TXN: ${escapeHtml(r.transaction_id || "N/A")}${r.payment_reference ? ` (${escapeHtml(r.payment_reference)})` : ""}</div>
+                </div>
+              </div>
+
+              <div class="verify-items-wrap">
+                <div class="verify-items-header">Service &amp; Line Item Breakdown</div>
+                <div style="overflow-x: auto;">
+                  <table class="verify-items-table">
+                    <thead>
+                      <tr>
+                        <th>Description / Service Rendered</th>
+                        <th class="num-col">Qty</th>
+                        <th class="num-col">Unit Price</th>
+                        <th class="num-col">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${itemsRowsHtml}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="verify-cert-footer">
+                <div class="verify-qr-block">
+                  ${qrHtml}
+                  <div class="verify-issuer-info">
+                    <strong>Issued by ${escapeHtml(companyName)}</strong>
+                    ${companyMeta ? `<div>${companyMeta}</div>` : ""}
+                    <div>Security Token: <code style="font-size:0.78rem;background:var(--bg-alt);padding:2px 6px;border-radius:4px;border:1px solid var(--border-light);">${escapeHtml(r.verification_code)}</code></div>
+                  </div>
+                </div>
+
+                <div class="verify-cert-actions">
+                  <button type="button" class="btn btn-outline-dark btn-sm" id="copy-verify-link-btn" data-url="${escapeHtml(shareUrl)}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Copy Verification Link</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="print-cert-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    <span>Print Certificate</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById("copy-verify-link-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            const urlToCopy = copyBtn.getAttribute("data-url") || window.location.href;
+            navigator.clipboard.writeText(urlToCopy).then(function () {
+              const span = copyBtn.querySelector("span");
+              if (span) {
+                const orig = span.textContent;
+                span.textContent = "Link Copied!";
+                setTimeout(function () { span.textContent = orig; }, 2200);
+              }
+            });
+          });
+        }
+
+        const printBtn = document.getElementById("print-cert-btn");
+        if (printBtn) {
+          printBtn.addEventListener("click", function () {
+            window.print();
+          });
+        }
+      }
+
+      function renderErrorState(title, message, searchedCode, isRateLimit) {
+        resultArea.innerHTML = `
+          <div class="verify-error-card">
+            <div class="verify-error-header">
+              <div class="verify-error-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: #7F1D1D; margin: 0;">
+                  ${escapeHtml(title)}
+                </h3>
+                ${searchedCode ? `<div style="font-size: 0.8rem; color: #991B1B;">Queried Reference: <code style="font-weight:700;">${escapeHtml(searchedCode)}</code></div>` : ""}
+              </div>
+            </div>
+            <p style="font-size: 0.95rem; line-height: 1.6; color: #7F1D1D; margin-bottom: 1.25rem;">
+              ${escapeHtml(message)}
+            </p>
+            ${!isRateLimit ? `
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding-top: 1rem; border-top: 1px solid #FECACA; font-size: 0.85rem; color: #991B1B;">
+                <span>Need to verify a payment directly with our finance team?</span>
+                <a href="contact.html" class="btn btn-outline-dark btn-sm" style="background:#FFFFFF;border-color:#FCA5A5;color:#991B1B;">Contact Support</a>
+                <a href="tel:0550545381" class="btn btn-outline-dark btn-sm" style="background:#FFFFFF;border-color:#FCA5A5;color:#991B1B;">Call 0550545381</a>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      async function verifyReceiptCode(rawCode, updateUrlHistory) {
+        const cleanCode = (rawCode || "").trim();
+        if (!cleanCode) {
+          input.focus();
+          return;
+        }
+
+        input.value = cleanCode;
+        updateClearBtnVisibility();
+
+        if (updateUrlHistory && window.history && window.history.replaceState) {
+          const newUrl = window.location.pathname + "?code=" + encodeURIComponent(cleanCode);
+          window.history.replaceState({ path: newUrl }, "", newUrl);
+        }
+
+        submitBtn.disabled = true;
+        btnLabel.textContent = "Verifying...";
+
+        resultArea.innerHTML = `
+          <div class="verify-loading-state">
+            <div class="verify-spinner"></div>
+            <div style="font-weight: 700; font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.25rem;">
+              Checking Authoritative Financial Ledger...
+            </div>
+            <div id="verify-loading-subtext" style="font-size: 0.875rem; color: var(--text-muted);">
+              Validating cryptographic signature and payment status for <code>${escapeHtml(cleanCode)}</code>
+            </div>
+          </div>
+        `;
+
+        const slowTimer = setTimeout(function () {
+          const sub = document.getElementById("verify-loading-subtext");
+          if (sub) {
+            sub.innerHTML = "Establishing secure connection to verification server... This may take a few moments on initial wake-up.";
+          }
+        }, 3000);
+
+        try {
+          const response = await fetch(VERIFY_API_URL + "?code=" + encodeURIComponent(cleanCode), {
+            method: "GET",
+            mode: "cors",
+            headers: { "Accept": "application/json" }
+          });
+
+          clearTimeout(slowTimer);
+          statusDot.classList.add("online");
+          statusText.textContent = "Verification Ledger Online & Active";
+
+          const data = await response.json();
+
+          if (response.status === 429 || data.status === "RATE_LIMITED") {
+            renderErrorState(
+              "Verification Rate Limit Reached",
+              data.message || "Too many verification queries from your IP address. Please wait 60 seconds and try again.",
+              cleanCode,
+              true
+            );
+            return;
+          }
+
+          if (!response.ok || !data.receipt || data.status === "NOT_FOUND") {
+            renderErrorState(
+              "Unverified Receipt — Record Not Found",
+              data.message || `No official receipt issued by Afreh Technologies matches '${cleanCode}'. Please check the receipt number (e.g. AFR-2026-000001) or QR token and try again.`,
+              cleanCode,
+              false
+            );
+            return;
+          }
+
+          renderReceiptCertificate(data);
+        } catch (err) {
+          clearTimeout(slowTimer);
+          renderErrorState(
+            "Unable to Reach Verification Server",
+            "We could not complete the connection to the verification server right now. Please wait a few seconds and click 'Verify Receipt' again.",
+            cleanCode,
+            false
+          );
+        } finally {
+          submitBtn.disabled = false;
+          btnLabel.textContent = "Verify Receipt";
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        verifyReceiptCode(input.value, true);
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let initialCode = urlParams.get("code") || urlParams.get("receipt") || urlParams.get("token");
+
+      if (!initialCode) {
+        const pathSegments = window.location.pathname.replace(/\/+$/, "").split("/");
+        const lastSegment = pathSegments[pathSegments.length - 1];
+        if (
+          lastSegment &&
+          lastSegment.toLowerCase() !== "verify" &&
+          lastSegment.toLowerCase() !== "verify.html" &&
+          lastSegment.toLowerCase() !== "index.html" &&
+          lastSegment.length >= 6
+        ) {
+          initialCode = decodeURIComponent(lastSegment);
+        }
+      }
+
+      if (initialCode) {
+        verifyReceiptCode(initialCode, false);
+      }
+    })();
+  </script>
+</body>
+</html>
+
