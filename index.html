@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223b">
 </head>
 <body>
 
@@ -76,11 +76,11 @@
             <p class="hero-desc">At Afreh Technologies, we transform ideas into practical digital solutions through software development, educational technology, web design, and innovative technology services.</p>
             
             <div class="hero-actions">
-              <a href="services.html" class="btn btn-primary btn-lg">
-                Explore Our Services
+              <a href="#biometric-attendance" class="btn btn-accent btn-lg">
+                Join Attendance Waitlist
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
-              <a href="contact.html" class="btn btn-outline-white btn-lg">Start a Project</a>
+              <a href="services.html" class="btn btn-outline-white btn-lg">Explore Our Services</a>
             </div>
 
             <div class="hero-trust">
@@ -100,30 +100,186 @@
           </div>
 
           <div class="hero-visual">
-            <div class="hero-image-frame">
-              <img src="assets/images/hero-tech.jpg" alt="Afreh Technologies Digital Engineering and Cloud Infrastructure" width="600" height="450" loading="eager">
+            <!-- Interactive 3D Biometric Attendance Terminal (Replaces Static Hero Image) -->
+            <div class="attendance-demo-panel">
+              <div class="attendance-mode-bar">
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8;">
+                  Live Software Mode:
+                </div>
+                <div class="attendance-mode-tabs" role="group" aria-label="Select organization software mode">
+                  <button type="button" class="att-mode-btn active" data-mode="church" aria-pressed="true">Church</button>
+                  <button type="button" class="att-mode-btn" data-mode="school" aria-pressed="false">School</button>
+                  <button type="button" class="att-mode-btn" data-mode="corporate" aria-pressed="false">Corporate</button>
+                </div>
+              </div>
+
+              <div class="attendance-3d-stage" id="attendance-3d-stage" style="height: 360px;" aria-label="Interactive 3D biometric attendance terminal with live 3.5 inch touchscreen demonstration">
+                <div class="stl-viewer-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  Upcoming 3D Prototype
+                </div>
+                <div class="stl-viewer-hint">Drag 360&deg; &bull; Scroll Zoom</div>
+
+                <div class="stl-viewer-overlay" id="attendance-3d-overlay">
+                  <div class="verify-spinner" style="margin: 0; border-color: rgba(56, 189, 248, 0.2); border-top-color: #38BDF8;"></div>
+                  <div id="attendance-overlay-text" style="font-size: 0.875rem; color: #CBD5E1; font-weight: 600;">
+                    Loading Biometric Terminal 3D Prototype...
+                  </div>
+                </div>
+
+                <div class="stl-viewer-toolbar" role="toolbar" aria-label="Software Demonstration Controls">
+                  <button type="button" class="stl-tool-btn active" id="att-btn-scan" title="Simulate placing finger on scanner">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
+                    Test Scan
+                  </button>
+                  <button type="button" class="stl-tool-btn" id="att-btn-logs" title="View live attendance logs on screen">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    Logs
+                  </button>
+                  <button type="button" class="stl-tool-btn" id="att-btn-home" title="Return to home screen">
+                    Home
+                  </button>
+                  <button type="button" class="stl-tool-btn active" id="att-btn-autodemo" aria-pressed="true" title="Toggle automatic step-by-step walkthrough">
+                    Auto-Demo
+                  </button>
+                  <button type="button" class="stl-tool-btn active" id="att-btn-orbit" title="Toggle 3D sway / Front view">
+                    3D Sway
+                  </button>
+                </div>
+              </div>
+
+              <div class="attendance-step-bar" id="attendance-step-caption">
+                <strong>Step 1 &mdash; Ready:</strong> Live Church Access dashboard on the 3.5&Prime; touch display. Tap <em>Test Scan</em> to simulate biometric check-in.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Hardware + Software Waitlist: Smart Biometric Attendance Terminal -->
+    <section class="section attendance-launch-section" id="biometric-attendance" style="padding: 4.5rem 0;">
+      <div class="container">
+        <div class="attendance-launch-grid" style="align-items: center;">
+          <!-- Left: Product Overview, Use Cases & Hardware Specs -->
+          <div>
+            <span class="section-tag cyan-tag">Upcoming Product &bull; Waitlist Open</span>
+            <h2 class="section-title light" style="margin-bottom: 1rem;">
+              Smart Biometric Attendance Terminal
+            </h2>
+            <p style="font-size: 1.05rem; color: #CBD5E1; line-height: 1.7; margin-bottom: 1.5rem;">
+              Designed for <strong>Churches, Schools, and Corporate Organizations</strong> &mdash; every terminal comes with custom-built software tailored to your institution's exact preferences, branding, and reporting rules.
+            </p>
+
+            <ul class="spotlight-features" style="margin-bottom: 1.75rem;">
+              <li class="spotlight-item">
+                <div class="spotlight-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="spotlight-item-text">
+                  <strong>Churches &amp; Ministries</strong>
+                  Track Sunday services, department/choir attendance, and first-timer follow-ups effortlessly.
+                </div>
+              </li>
+              <li class="spotlight-item">
+                <div class="spotlight-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="spotlight-item-text">
+                  <strong>Schools &amp; Colleges</strong>
+                  Automated student &amp; teacher roll-call with instant parent SMS notifications and AssessVault integration.
+                </div>
+              </li>
+              <li class="spotlight-item">
+                <div class="spotlight-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="spotlight-item-text">
+                  <strong>Corporate Organizations</strong>
+                  Accurate staff clock-in/out, shift management, lateness tracking, and payroll-ready attendance exports.
+                </div>
+              </li>
+            </ul>
+
+            <div class="waitlist-specs-strip" style="margin-bottom: 0;">
+              <div class="waitlist-spec-chip">
+                <span>Compact Enclosure</span>
+                125 &times; 90 &times; 28 mm (Wall Mount)
+              </div>
+              <div class="waitlist-spec-chip">
+                <span>Interactive Display</span>
+                3.5&Prime; TFT Color Touchscreen
+              </div>
+              <div class="waitlist-spec-chip">
+                <span>Biometric Engine</span>
+                28 &times; 28 mm Optical Fingerprint
+              </div>
+              <div class="waitlist-spec-chip">
+                <span>Feedback &amp; Alerts</span>
+                LED Indicator &amp; Speaker/Buzzer
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Early Access Waitlist Form -->
+          <div class="attendance-waitlist-card">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+              <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #38BDF8; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.32); padding: 0.28rem 0.75rem; border-radius: 999px;">
+                Custom Software Included
+              </span>
+              <span style="font-size: 0.75rem; font-weight: 700; color: #34D399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.28rem 0.75rem; border-radius: 999px;">
+                Early Access Waitlist
+              </span>
             </div>
 
-            <!-- Floating Badges for Visual Depth -->
-            <div class="floating-badge badge-top">
-              <div class="badge-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-              </div>
-              <div class="badge-text">
-                <span class="badge-title">AssessVault Platform</span>
-                <span class="badge-sub">Live EdTech Management</span>
-              </div>
-            </div>
+            <h3 style="font-size: 1.5rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.5rem; line-height: 1.25;">
+              Reserve Your Organization's Slot
+            </h3>
+            <p style="font-size: 0.9rem; color: #CBD5E1; line-height: 1.6; margin-bottom: 1.25rem;">
+              Join the waitlist for priority delivery and bespoke software customization tailored to your church, school, or business.
+            </p>
 
-            <div class="floating-badge badge-bottom">
-              <div class="badge-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <div id="waitlist-status" class="form-status" role="alert" aria-live="polite"></div>
+
+            <form id="attendance-waitlist-form" class="waitlist-form" novalidate>
+              <div class="form-row" style="gap: 0.85rem;">
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label for="wl-name" class="form-label">Your Full Name <span class="required">*</span></label>
+                  <input type="text" id="wl-name" class="form-control" placeholder="e.g. Pastor Kwame Mensah" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label for="wl-org" class="form-label">Organization Name <span class="required">*</span></label>
+                  <input type="text" id="wl-org" class="form-control" placeholder="Church, School, or Company" required>
+                </div>
               </div>
-              <div class="badge-text">
-                <span class="badge-title">E-Voting & Systems</span>
-                <span class="badge-sub">High Integrity Verification</span>
+
+              <div class="form-row" style="gap: 0.85rem;">
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label for="wl-contact" class="form-label">Email or WhatsApp Phone <span class="required">*</span></label>
+                  <input type="text" id="wl-contact" class="form-control" placeholder="e.g. 0550545381 or email" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label for="wl-type" class="form-label">Organization Type <span class="required">*</span></label>
+                  <select id="wl-type" class="form-control" required>
+                    <option value="">Select category...</option>
+                    <option value="Church / Ministry">Church / Ministry</option>
+                    <option value="School / Educational Institution">School / Educational Institution</option>
+                    <option value="Corporate / Business">Corporate / Business</option>
+                    <option value="Other Organization">Other Organization</option>
+                  </select>
+                </div>
               </div>
-            </div>
+
+              <div class="form-group" style="margin-bottom: 1.1rem;">
+                <label for="wl-notes" class="form-label">Custom Software Preferences (Optional)</label>
+                <input type="text" id="wl-notes" class="form-control" placeholder="e.g. Parent SMS alerts, Payroll export, Choir/Department tracking...">
+              </div>
+
+              <button type="submit" class="btn btn-accent" style="width: 100%; padding: 0.9rem 1.5rem; font-size: 0.975rem;">
+                Join Early Access Waitlist
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -581,6 +737,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261223b"></script>
+  <script src="assets/models/fingerprint-attendance-mesh.js?v=20261223b" defer></script>
+  <script src="assets/js/attendance-viewer.js?v=20261223c" defer></script>
 </body>
 </html>
