@@ -229,6 +229,108 @@
           </div>
         </div>
 
+        <!-- New & Upcoming Product Designs (Interactive 3D STL Showcase) -->
+        <div id="upcoming-designs" style="margin-top: 4.5rem;">
+          <div style="text-align: center; margin-bottom: 2rem;">
+            <span class="section-tag cyan-tag">New &amp; Upcoming Product Designs</span>
+            <h2 style="font-size: clamp(1.85rem, 3vw, 2.5rem); font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem;">
+              Interactive 3D CAD &amp; Hardware Prototypes
+            </h2>
+            <p style="font-size: 1.05rem; color: var(--text-muted); max-width: 680px; margin: 0 auto;">
+              Explore our upcoming hardware and industrial product designs directly in 3D. Rotate, inspect geometry, or download the raw STL CAD model for prototyping.
+            </p>
+          </div>
+
+          <div class="design-showcase-card">
+            <div class="design-showcase-grid">
+              <!-- Left: Interactive 3D STL Viewer -->
+              <div class="stl-viewer-stage" id="stl-viewer-stage" data-model-url="assets/models/simplex-quad.stl" aria-label="Interactive 3D preview of Simplex Quad STL model">
+                <div class="stl-viewer-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                  Interactive 3D STL
+                </div>
+
+                <div class="stl-viewer-hint">Drag to Rotate &bull; Scroll to Zoom</div>
+
+                <div class="stl-viewer-overlay" id="stl-viewer-overlay">
+                  <div class="verify-spinner" style="margin: 0; border-color: rgba(56, 189, 248, 0.2); border-top-color: #38BDF8;"></div>
+                  <div id="stl-overlay-text" style="font-size: 0.875rem; color: #CBD5E1; font-weight: 600;">
+                    Loading Simplex Quad 3D Model...
+                  </div>
+                </div>
+
+                <div class="stl-viewer-toolbar" role="toolbar" aria-label="3D Viewer Controls">
+                  <button type="button" class="stl-tool-btn active" id="stl-btn-motors" aria-pressed="true" title="Toggle Motors & Hover Simulation">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path></svg>
+                    Simulate Flight
+                  </button>
+                  <button type="button" class="stl-tool-btn active" id="stl-btn-rotate" aria-pressed="true" title="Toggle Auto-Rotation">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                    Auto-Rotate
+                  </button>
+                  <button type="button" class="stl-tool-btn" id="stl-btn-wireframe" aria-pressed="false" title="Toggle Mesh Wireframe">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    Wireframe
+                  </button>
+                  <button type="button" class="stl-tool-btn" id="stl-btn-reset" title="Reset Camera View">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Design Info, CAD Specs & Actions -->
+              <div class="design-info-pane">
+                <div>
+                  <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <span class="section-tag cyan-tag" style="margin-bottom: 0;">Hardware R&amp;D</span>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #FBBF24; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.3); padding: 0.25rem 0.7rem; border-radius: var(--radius-pill);">
+                      Upcoming Design
+                    </span>
+                  </div>
+
+                  <h3 style="font-size: clamp(1.65rem, 2.5vw, 2.15rem); font-weight: 800; color: #FFFFFF; line-height: 1.2; margin-bottom: 0.85rem;">
+                    Simplex Quad
+                  </h3>
+
+                  <p style="font-size: 0.975rem; line-height: 1.7; color: #CBD5E1;">
+                    A compact, precision-engineered quad-frame mechanical prototype designed by Afreh Technologies for upcoming robotics, autonomous systems, and custom hardware R&amp;D deployments.
+                  </p>
+
+                  <div class="design-spec-grid">
+                    <div class="design-spec-item">
+                      <span class="design-spec-label">Dimensions (L &times; W &times; H)</span>
+                      <span class="design-spec-val">170.3 &times; 162.2 &times; 22.0 mm</span>
+                    </div>
+                    <div class="design-spec-item">
+                      <span class="design-spec-label">Mesh Geometry</span>
+                      <span class="design-spec-val">54,034 Triangles</span>
+                    </div>
+                    <div class="design-spec-item">
+                      <span class="design-spec-label">CAD Format</span>
+                      <span class="design-spec-val">Binary STL (2.58 MB)</span>
+                    </div>
+                    <div class="design-spec-item">
+                      <span class="design-spec-label">Design Stage</span>
+                      <span class="design-spec-val" style="color: #38BDF8;">Prototype / R&amp;D</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                  <a href="assets/models/simplex-quad.stl" download="Simplex-Quad.stl" class="btn btn-accent">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download STL File
+                  </a>
+                  <a href="contact.html?service=Upcoming%20Product%20Design%20-%20Simplex%20Quad" class="btn btn-outline-white">
+                    Enquire About Design
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Solutions in Development -->
         <div style="margin-top: 4.5rem; text-align: center;">
           <span class="section-tag">R&D Roadmap</span>
@@ -356,5 +458,7 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/models/simplex-quad-mesh.js" defer></script>
+  <script src="assets/js/stl-viewer.js" defer></script>
 </body>
 </html>
